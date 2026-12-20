@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ───────────────────────────── Visual system ─────────────────────────────
+   World: a dark glass OS lit from above. One cool light source (a shaft from the top of the
+   screen) and one colour family, the blue ramp #03195b → #0b2cb1 → #1951fc → #3781fc → #cbe9fd.
+   Surfaces are frosted glass with a bright top rim; important cards catch a glow on their bottom edge. */
+
+@theme inline {
+  --color-ink-950: #0b0b0c;
+  --color-ink-900: #111113;
+  --color-ink-850: #151517;
+  --color-ink-800: #1a1a1d;
+  --color-ink-700: #232326;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.15);
+
+  --color-fg: #ededec;
+  --color-muted: #a8a8a3;
+  --color-faint: #85857f;
+
+  --color-blue-950: #03195b;
+  --color-blue-800: #0b2cb1;
+  --color-blue-600: #1951fc;
+  --color-blue-400: #3781fc;
+  --color-blue-100: #cbe9fd;
+  --color-accent: #3781fc;
+  --color-accent-soft: #9cc1ff;
+  --color-blue: #3781fc;
+  --color-cyan: #8cb8ff;
+  --color-danger: #fb7185;
+  --color-ok: #4ade80;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --score-gradient: linear-gradient(160deg, #cbe9fd 0%, #3781fc 45%, #1951fc 75%, #0b2cb1 100%);
+  --accent-gradient: linear-gradient(180deg, #3d84fb 0%, #2b6ef0 100%);
+}
+
+@layer base {
+html {
+  background: var(--color-ink-950);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgb(55 129 252 / 0.45); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+}
+
+@layer components {
+/* ───────── Surfaces ───────── */
+/* Frosted glass: bright top rim, darker body, a whisper of blue from the light above. */
+.glass {
+  background: rgb(255 255 255 / 0.025);
+  border: 1px solid var(--color-line);
+}
+
+.hairline-top { }
+
+.rim-glow { position: relative; }
+
+/* The S-Core sits in a glass app tile, like an icon on a home screen. */
+.app-tile {
+  background: #1a1a1d;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+/* Primary action: a lit blue pill. */
+.btn-lit {
+  background: #ededec;
+  color: #0b0b0c;
+  font-weight: 500;
+}
+
+.gradient-text {
+  background: linear-gradient(180deg, #e8f4ff 10%, #8fbcff 55%, #3781fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Headlines are tight sans; a serif italic word carries the voice. */
+.display { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
+.serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.eyebrow {
+  font-size: 0.82rem;
+  color: var(--color-faint);
+}
+.tag { font-size: 0.85rem; color: var(--color-faint); }
+
+/* ───────── Assistant orb: layered light, no image ───────── */
+.orb { position: relative; border-radius: 9999px; isolation: isolate; }
+.orb::before {
+  content: ""; position: absolute; inset: -60%; border-radius: inherit; z-index: -1;
+  background: radial-gradient(closest-side, rgb(25 81 252 / 0.5), rgb(11 44 177 / 0.16) 55%, transparent);
+  filter: blur(8px);
+}
+.orb-body {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  background: radial-gradient(closest-side, #01040f 0%, #020d33 46%, #0b2cb1 76%, #3781fc 91%, #cbe9fd 100%);
+  box-shadow: inset 0 0 0 1px rgb(203 233 253 / 0.45), inset 0 0 22px rgb(55 129 252 / 0.55);
+}
+/* a bright ribbon of light running round the rim */
+.orb-swirl {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 6%, rgb(230 244 255 / 0.95) 13%, rgb(55 129 252 / 0.7) 22%, transparent 32% 50%, rgb(143 188 255 / 0.9) 60%, rgb(25 81 252 / 0.5) 68%, transparent 78%);
+  -webkit-mask: radial-gradient(closest-side, transparent 50%, #000 74%, #000 95%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 50%, #000 74%, #000 95%, transparent 100%);
+  filter: blur(1.5px); mix-blend-mode: screen;
+  animation: orb-spin 9s linear infinite;
+}
+/* a second ribbon crossing the sphere, tilted, so it reads as a swirl inside glass */
+.orb-ribbon {
+  position: absolute; inset: 16% 4% 22% 10%; border-radius: 50%; transform: rotate(-24deg);
+  border-top: 2px solid rgb(203 233 253 / 0.75); border-right: 1.5px solid rgb(55 129 252 / 0.55);
+  filter: blur(1.2px); opacity: 0.85;
+  animation: orb-sway 7s ease-in-out infinite alternate;
+}
+.orb-shine { position: absolute; inset: 9% 30% auto 22%; height: 22%; border-radius: 50%; background: linear-gradient(180deg, rgb(255 255 255 / 0.4), transparent); filter: blur(2px); }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-sway { from { transform: rotate(-30deg) scaleX(0.96); } to { transform: rotate(-12deg) scaleX(1.04); } }
+.orb[data-busy="true"] .orb-swirl { animation-duration: 2.2s; }
+.orb[data-busy="true"] .orb-ribbon { animation-duration: 1.4s; }
+.orb-sm .orb-swirl, .orb-sm .orb-ribbon, .orb-sm .orb-shine { filter: blur(0.6px); }
+.orb-sm .orb-ribbon { border-top-width: 1.5px; }
+.orb-sm::before { inset: -30%; filter: blur(3px); }
+
+/* "Thinking…" with a light passing across it */
+.shimmer-text {
+  background: linear-gradient(90deg, var(--color-faint) 0%, var(--color-faint) 35%, #fff 50%, var(--color-faint) 65%, var(--color-faint) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+
+/* Pixel equaliser shown while the microphone is listening */
+.pixel-eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.pixel-eq > i {
+  display: block; width: 3px; border-radius: 1px; background: linear-gradient(180deg, #cbe9fd, #3781fc);
+  height: 30%; animation: eq 0.9s ease-in-out infinite; box-shadow: 0 0 6px rgb(55 129 252 / 0.8);
+}
+@keyframes eq { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+
+/* Vertical light shaft from the top of the screen */
+.light-shaft {
+  background: radial-gradient(60% 40% at 50% -10%, rgb(255 255 255 / 0.045), transparent 70%);
+}
+
+/* Keyboard hint keycap */
+.kbd { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 0.35rem; border: 1px solid var(--color-line-strong); background: rgb(255 255 255 / 0.05); color: var(--color-muted); }
+
+/* ───────── Scrollbars ───────── */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.14) transparent; }
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.14); border-radius: 8px; }
+
+/* ───────── Intro overlay: visible only when the head script flags it, so there is no flash ───────── */
+.intro-overlay { display: none; }
+html[data-intro="1"] .intro-overlay { display: block; }
+
+/* ───────── S-Core ambient pulse (chat avatar) ───────── */
+@keyframes core-breathe { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+.core-breathe { animation: core-breathe 2.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes caret { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.stream-caret::after {
+  content: ""; display: inline-block; width: 0.5ch; height: 1.05em; margin-left: 2px;
+  vertical-align: text-bottom; background: var(--color-cyan); animation: caret 1s steps(1) infinite;
+}
+
+/* ───────── Markdown inside chat ───────── */
+.md > * + * { margin-top: 0.85em; }
+.md p { color: var(--color-fg); }
+.md strong { color: #fff; font-weight: 600; }
+.md a { color: var(--color-cyan); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(127 211 255 / 0.4); }
+.md a:hover { text-decoration-color: var(--color-cyan); }
+.md ul, .md ol { padding-left: 1.25rem; }
+.md ul { list-style: none; padding-left: 0; }
+.md ul > li { position: relative; padding-left: 1.1rem; }
+.md ul > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 1px; background: var(--color-blue-100); box-shadow: 0 0 6px rgb(127 211 255 / 0.8); }
+.md ol { list-style: decimal; }
+.md li + li { margin-top: 0.35em; }
+.md code { font-family: var(--font-mono); font-size: 0.86em; padding: 0.12em 0.4em; border-radius: 6px; background: rgb(255 255 255 / 0.07); }
+.md pre { overflow-x: auto; padding: 0.9rem 1rem; border-radius: 12px; background: rgb(0 0 0 / 0.45); border: 1px solid var(--color-line); }
+.md pre code { padding: 0; background: none; }
+.md h1, .md h2, .md h3 { font-weight: 600; color: #fff; line-height: 1.25; }
+.md h1 { font-size: 1.25rem; } .md h2 { font-size: 1.1rem; } .md h3 { font-size: 1rem; }
+.md blockquote { border-left: 2px solid var(--color-accent); padding-left: 0.9rem; color: var(--color-muted); }
+.md table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+.md th, .md td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-line); }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ───────── Print: the resume preview becomes the PDF ───────── */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #resume-sheet, #resume-sheet * { visibility: visible !important; }
+  #resume-sheet {
+    position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important;
+    box-shadow: none !important; border: 0 !important; background: #fff !important; color: #111 !important;
+  }
+  #resume-sheet * { color: #111 !important; background: transparent !important; border-color: #ccc !important; }
+  .no-print { display: none !important; }
+}

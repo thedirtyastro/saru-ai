@@ -1,0 +1,57 @@
+import { z } from "zod";
+import { experienceSchema } from "./schema";
+
+export const experience = z.array(experienceSchema).parse([
+  {
+    id: "xyra",
+    employer: "Tradala Trade Solutions / Xyra Labs",
+    title: "Developer",
+    start: "2025-04",
+    end: "2026-10",
+    displayDuration: "April 2025 – October 2026",
+    type: null,
+    responsibilities: [
+      "Built Web3 features for gaming, lottery and trading products in React, Next.js and TypeScript.",
+      "Wired up wallet connections and on-chain interactions, and sorted out integration issues with the backend team.",
+      "Turned dense desktop trading flows into layouts that work on a phone.",
+      "Worked with product, design and QA from requirements through to production releases.",
+    ],
+    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Solana", "Framer Motion"],
+    achievements: [],
+    relatedProjects: ["kaching", "kana-swap", "perps-swap-ui", "points-leaderboard", "perps-mobile"],
+    needsReview: false,
+  },
+  {
+    id: "rocket-finance",
+    employer: "Rocket Finance",
+    title: "Developer / Full Stack Developer",
+    start: "2023-02",
+    end: "2024-04",
+    displayDuration: "February 2023 – April 2024",
+    type: null,
+    responsibilities: [
+      "Built and maintained REST APIs in Java and Spring Boot for lending, digital banking, customer management and loan processing.",
+      "Customised Mifos X banking modules to fit how the business actually worked.",
+      "Connected services to Angular and AngularJS screens, and chased bugs across the UI, API and database.",
+      "Updated MySQL schemas and queries, and pitched in on testing, code review and production support.",
+    ],
+    technologies: ["Java", "Spring Boot", "MySQL", "Angular", "AngularJS", "Mifos X"],
+    achievements: [],
+    relatedProjects: ["rocket-finance", "mifos-admin-tool"],
+    needsReview: false,
+  },
+  {
+    id: "zoho",
+    employer: "Zoho",
+    title: "Incubation Trainee",
+    start: "2022",
+    end: "2022",
+    displayDuration: "2022 · about six weeks",
+    type: "Training",
+    responsibilities: ["Java and C++ exercises on core and object-oriented concepts, plus data structures and problem solving."],
+    technologies: ["Java", "C++"],
+    achievements: [],
+    relatedProjects: [],
+    needsReview: false,
+  },
+]);
