@@ -6,7 +6,11 @@ An immersive, AI-powered portfolio for **Sarukhan Muthuraman**: a chat-first "op
 
 ## Run it
 
+You need Node.js 20.9 or newer.
+
 ```bash
+git clone https://github.com/thedirtyastro/saru-ai.git
+cd saru-ai
 npm install
 cp .env.example .env.local      # add OPENAI_API_KEY to enable the live model
 npm run dev                     # http://localhost:3000
@@ -18,6 +22,18 @@ npm run dev                     # http://localhost:3000
 | `npm run typecheck` / `lint` | `tsc --noEmit` / ESLint (both clean) |
 | `npm run content:audit` | Lists everything still empty or flagged for review |
 
+## Project structure
+
+```
+app/          Pages, API routes (chat, contact, resume), SEO files and global styles
+components/   UI, grouped into brand, chat, projects, sections, shell and ui
+data/         All portfolio content, validated by Zod
+lib/          Assistant prompt, offline answers, rate limiting and request schemas
+store/        Zustand UI state
+scripts/      Content audit
+public/       Portrait and project screenshots
+```
+
 ## Where the content lives
 
 Everything visitors see, and everything the AI may say, comes from `data/`:
@@ -28,8 +44,8 @@ Each file is validated by Zod (`data/schema.ts`) at build time. Content comes fr
 
 Notes on specific fields:
 
-- **Project categories** (Frontend / Full Stack / Web3) are *inferred* from names and roles and marked `categoryStatus: "inferred"`; the UI shows an asterisk and the AI never states them as fact. Change to `"verified"` once confirmed.
-- **Availability** is `unspecified`. Set `profile.availability` when ready.
+- **Project categories** are marked `categoryStatus: "verified"`. The schema also accepts `"inferred"` and `"none"` for categories you haven't confirmed.
+- **Availability** is set to open to full-time roles. Update `profile.availability` in `data/profile.ts` when that changes.
 - **Privacy:** `personal.interests[].visibility` must be `"public"` to be shown or sent to the model. Never add family, relationship, health or financial details.
 - **Images:** add files to `public/`, then register them in `data/projects.ts` (`cover`, `screenshots`) or `data/gallery.ts`.
 
